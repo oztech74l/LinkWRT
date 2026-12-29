@@ -654,8 +654,30 @@ function iperf_set(on) {
 	return on && !now.running ? { ...now, error: 'iPerf3 did not start.' } : now;
 }
 
+// OpenSpeedTest: the script does the work in the background, because a download takes
+// longer than one call may.
+const OST = '/usr/libexec/milkflint/openspeedtest.sh';
+const OST_STATE = '/tmp/milkflint-openspeedtest';
+
+function ost_status() {
+	const pid = trim(readfile(OST_STATE + '.pid') ?? '');
+	const busy = match(pid, /^[0-9]+$/s) != null && access(`/proc/${pid}`) == true;
+	const log = trim(readfile(OST_STATE + '.log') ?? '');
+	const failed = !busy && match(log, /ERROR:[^\n]*/);
+	return { installed: access('/etc/init.d/openspeedtest', 'x') == true, busy, error: failed ? failed[0] : '' };
+}
+
+function ost_start(action) {
+	if (!ost_status().busy)
+		system(`sh ${OST} ${action} >${OST_STATE}.log 2>&1 </dev/null & echo $! >${OST_STATE}.pid`);
+	return ost_status();
+}
+
 return {
 	'milkflint.diagnostics': {
+		openspeedtest: { call: function() { return ost_status(); } },
+		openspeedtest_install: { call: function() { return ost_start('install'); } },
+		openspeedtest_remove: { call: function() { return ost_start('remove'); } },
 		iperf: {
 			call: function() {
 				return iperf_status();

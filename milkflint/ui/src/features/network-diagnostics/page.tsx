@@ -34,6 +34,7 @@ import { cn, errorMessage } from '@/lib/utils';
 import { useDevice } from '@/lib/device';
 import { LOCALE } from '@/lib/locale';
 import { IperfCard } from './iperf-card';
+import { OpenSpeedTestCard } from './openspeedtest-card';
 import {
   type DiagnosticRunResult,
   type DiagnosticsOverview,
@@ -73,12 +74,13 @@ const TOOLS: readonly { id: DiagnosticTool; title: string; icon: typeof Activity
   },
 ];
 
-type DiagTab = 'tools' | 'phy' | 'iperf' | 'neighbors' | 'routes';
+type DiagTab = 'tools' | 'phy' | 'iperf' | 'openspeedtest' | 'neighbors' | 'routes';
 
 const TABS: readonly { id: DiagTab; label: string }[] = [
   { id: 'tools', label: 'Tools' },
   { id: 'phy', label: 'Ports & PHY' },
   { id: 'iperf', label: 'iPerf3' },
+  { id: 'openspeedtest', label: 'OpenSpeedTest' },
   { id: 'neighbors', label: 'Neighbor Table' },
   { id: 'routes', label: 'Routing Table' },
 ];
@@ -1134,6 +1136,10 @@ export function NetworkDiagnosticsPage(): ReactElement {
 
         <TabPanel prefix="diag" id="iperf" value={tab}>
           <IperfCard />
+        </TabPanel>
+
+        <TabPanel prefix="diag" id="openspeedtest" value={tab}>
+          <OpenSpeedTestCard />
         </TabPanel>
 
         <TabPanel prefix="diag" id="neighbors" value={tab}>
