@@ -3,13 +3,13 @@
 		"description": "LinkWRT web interface: bounded network diagnostics",
 		"read": {
 			"ubus": {
-				"milkflint.diagnostics": [ "run", "overview", "phy_health", "bundle", "iperf", "openspeedtest" ],
+				"milkflint.diagnostics": [ "run", "overview", "phy_health", "bundle", "iperf" ],
 				"luci-rpc": [ "getDHCPLeases", "getHostHints" ]
 			}
 		},
 		"write": {
 			"ubus": {
-				"milkflint.diagnostics": [ "bounce_port", "iperf_set", "openspeedtest_install", "openspeedtest_remove" ]
+				"milkflint.diagnostics": [ "bounce_port", "iperf_set" ]
 			}
 		}
 	}
